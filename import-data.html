@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K MART - Import Data</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #1A120B;
+            color: #F5E6D3;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        input, button {
+            display: block;
+            margin: 15px auto;
+            padding: 12px;
+            width: 280px;
+            max-width: 90%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background: #C89B3C;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #status {
+            margin-top: 25px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>K MART Data Import</h1>
+    <p>Import your existing products into Supabase</p>
+
+    <input id="email" type="email" placeholder="Admin Email">
+    <input id="password" type="password" placeholder="Admin Password">
+
+    <button id="import-btn">Import Data</button>
+
+    <p id="status">Waiting...</p>
+
+    <script src="config.js"></script>
+    <script src="fallback-data.js"></script>
+
+    <script>
+        const status = document.getElementById("status");
+        const button = document.getElementById("import-btn");
+
+        button.addEventListener("click", async () => {
+            try {
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+
+                if (!email || !password) {
+                    status.textContent = "Enter your email and password.";
+                    return;
+                }
+
+                if (!window.SB || !window.FALLBACK) {
+                    throw new Error("config.js or fallback-data.js was not loaded.");
+                }
+
+                const { url, key } = window.SB;
+                const data = window.FALLBACK;
+
+                if (!Array.isArray(data.categories) ||
+                    !Array.isArray(data.products)) {
+                    throw new Error("Fallback data format is incorrect.");
+                }
+
+                button.disabled = true;
+                status.textContent = "Signing in...";
+
+                // 1. Login
+                const loginResponse = await fetch(
+                    url + "/auth/v1/token?grant_type=password",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "apikey": key
+                        },
+                        body: JSON.stringify({ email, password })
+                    }
+                );
+
+                const loginData = await loginResponse.json();
+
+                if (!loginResponse.ok) {
+                    throw new Error(loginData.msg || loginData.message ||
+                                    loginData.error_description ||
+                                    "Login failed.");
+                }
+
+                const token = loginData.access_token;
+
+                const headers = {
+                    "apikey": key,
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates,return=representation"
+                };
+
+                // 2. Import categories
+                status.textContent = "Importing categories...";
+
+                const categories = data.categories.map((cat, index) => ({
+                    ...cat,
+                    sort: cat.sort ?? index
+                }));
+
+                const categoriesResponse = await fetch(
+                    url + "/rest/v1/categories?on_conflict=id",
+                    {
+                        method: "POST",
+                        headers,
+                        body: JSON.stringify(categories)
+                    }
+                );
+
+                if (!categoriesResponse.ok) {
+                    throw new Error(
+                        "Categories error: " +
+                        await categoriesResponse.text()
+                    );
+                }
+
+                // 3. Import products
+                status.textContent = "Importing products...";
+
+                const productsResponse = await fetch(
+                    url + "/rest/v1/products?on_conflict=id",
+                    {
+                        method: "POST",
+                        headers,
+                        body: JSON.stringify(data.products)
+                    }
+                );
+
+                if (!productsResponse.ok) {
+                    throw new Error(
+                        "Products error: " +
+                        await productsResponse.text()
+                    );
+                }
+
+                status.textContent =
+                    "Import completed successfully!\n\n" +
+                    "Categories: " + categories.length + "\n" +
+                    "Products: " + data.products.length;
+
+            } catch (error) {
+                status.textContent = "Error:\n" + error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
