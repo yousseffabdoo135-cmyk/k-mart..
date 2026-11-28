@@ -43,11 +43,30 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSideMen
 
 if (window.SB && !SB.key.startsWith("PASTE")) {
     const H = { apikey: SB.key };
+
     Promise.all([
         fetch(SB.url + "/rest/v1/categories?select=*&order=sort", { headers: H }),
         fetch(SB.url + "/rest/v1/products?select=*&order=created_at,id", { headers: H })
-    ]).then(rs => Promise.all(rs.map(r => r.json()))).then(([c, p]) => {
-        if (Array.isArray(c) && Array.isArray(p)) { D = { categories: c, products: p }; render(); }
-    }).catch(() => {});
+    ])
+    .then(rs => {
+        if (!rs.every(r => r.ok)) {
+            throw new Error("Failed to load data");
+        }
+
+        return Promise.all(rs.map(r => r.json()));
+    })
+    .then(([c, p]) => {
+        if (Array.isArray(c) && Array.isArray(p)) {
+            D = { categories: c, products: p };
+        }
+
+        render();
+    })
+    .catch(error => {
+        console.log(error);
+        render();
+    });
+
+} else {
+    render();
 }
-render();
