@@ -1,5 +1,5 @@
 let L = localStorage.lang === "ar" ? "ar" : "en", D = window.FALLBACK || { categories: [], products: [] }, io;
-const TXT = { en: { title: "menu", ing: "Ingredients", btn: "arabic", cur: "EGP" }, ar: { title: "المنيو", ing: "المكونات", btn: "English", cur: "ج.م" } };
+const TXT = { en: { title: "k/mart", ing: "Ingredients", btn: "arabic", cur: "EGP" }, ar: { title: "k/mart", ing: "المكونات", btn: "English", cur: "ج.م" } };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = document.getElementById("main"), language = document.querySelector("#language");
 const menuTitle = document.querySelector("nav h1"), menuBtn = document.querySelector(".menu-btn"), menuLinks = document.querySelector(".menu-links");
