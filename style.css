@@ -751,6 +751,9 @@ html,body{overflow-x:hidden}
  .contact{padding:80px 22px 0;font-size:18px}
  .contact div span,.end p span{font-size:24px}
  .end{padding:0 22px 30px}
+ .footer{
+    min-height: 50px;
+ }
 }
 
 /* ===== ADMIN BUTTON + BIGGER BUTTONS ===== */
@@ -764,7 +767,7 @@ html,body{overflow-x:hidden}
  .index span{width:30px;height:4px}
  .index.open span:nth-child(1){transform:translateY(10px) rotate(45deg)}
  .index.open span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
- .admin-btn{right:12px;min-height:64px;padding:0 16px;font-size:20px}
+ .admin-btn{right:12px;min-height:50px;padding:0 10px;font-size:20px}
  nav h1,nav.big-nav h1{font-size:28px!important}.span1{font-size:22px}
  .div2{top:84px;height:calc(100vh - 84px);width:270px}
  .div2 a{font-size:28px;padding:16px 4px}
