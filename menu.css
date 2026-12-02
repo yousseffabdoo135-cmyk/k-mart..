@@ -430,7 +430,7 @@ nav a:hover::after {
 }
 
 /* ===== MOBILE-FIRST OVERRIDES ===== */
-html,body{overflow-x:hidden}
+
 .parent{min-height:100vh;padding-top:100px}
 .price{color:#D4A017;font-weight:700;font-size:22px}
 .menu-container{margin-top:0;scroll-margin-top:90px}
