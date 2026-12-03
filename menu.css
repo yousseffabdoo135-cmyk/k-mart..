@@ -311,10 +311,12 @@ nav a:hover::after {
     left: 0; 
     right: auto;
     direction: ltr;
-    overflow-y: auto;
-overflow-x: hidden;
+   
     width: 250px; 
     height: 100vh; 
+      overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
     background-color: white; 
     display: flex; 
     flex-direction: column; 
@@ -458,7 +460,12 @@ html{scroll-padding-top:90px}
  .menu-btn span{width:30px;height:4px}
  .menu-btn.open span:nth-child(1){transform:translateY(10px) rotate(45deg)}
  .menu-btn.open span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
- .menu-links{width:290px;padding-top:108px}
+ .menu-links{width:290px;
+             padding-top:108px;
+              overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+            }
  .menu-links a{font-size:30px;padding:12px 0}
  .menu-links button{min-height:64px;font-size:24px}
 }
