@@ -311,6 +311,8 @@ nav a:hover::after {
     left: 0; 
     right: auto;
     direction: ltr;
+    overflow-y: auto;
+overflow-x: hidden;
     width: 250px; 
     height: 100vh; 
     background-color: white; 
