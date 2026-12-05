@@ -268,7 +268,7 @@ nav a:hover::after {
  
 .items button:hover { 
     box-shadow: 0 0 20px rgba(212, 160, 23, 0.5); 
-    transform: scale(1.1); 
+   
     color: #1A120B; 
 } 
  
