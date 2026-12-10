@@ -752,7 +752,7 @@ html,body{overflow-x:hidden}
  .contact div span,.end p span{font-size:24px}
  .end{padding:0 22px 30px}
  .footer{
-    min-height: 50px;
+    min-height: 70px;
  }
 }
 
@@ -767,10 +767,68 @@ html,body{overflow-x:hidden}
  .index span{width:30px;height:4px}
  .index.open span:nth-child(1){transform:translateY(10px) rotate(45deg)}
  .index.open span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
- .admin-btn{right:12px;min-height:50px;padding:0 10px;font-size:20px}
+ .admin-btn{right:12px;min-height:30px;padding:0 10px;font-size:20px;
+width: 70px;}
+
+
  nav h1,nav.big-nav h1{font-size:28px!important}.span1{font-size:22px}
  .div2{top:84px;height:calc(100vh - 84px);width:270px}
  .div2 a{font-size:28px;padding:16px 4px}
  .h1 a{min-height:60px;width:260px;font-size:24px}
  .all-menu{min-height:62px;font-size:26px}
+
+ .admin-btn a {
+    display: inline-block;
+    font-size: 13px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    animation: winterButton 2s ease-in-out infinite;
 }
+
+@keyframes winterButton {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.09);
+    }
+}
+}
+
+.winter-card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.our-menu .menu-container .winter-card img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    display: block;
+    object-fit: contain;
+
+}
+
+ 
+@keyframes winterPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.winter-card {
+    animation: winterPulse 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+
