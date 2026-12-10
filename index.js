@@ -78,3 +78,15 @@ if (catCards.length > 0) {
     highlightNextCard();
     setInterval(highlightNextCard, 3000);
 }
+
+const winterButton = document.querySelector('.admin-btn a');
+const winterImage = document.querySelector('#winter-offer');
+
+winterButton.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    winterImage.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+});
