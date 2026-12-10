@@ -85,8 +85,14 @@ const winterImage = document.querySelector('#winter-offer');
 winterButton.addEventListener('click', function (e) {
     e.preventDefault();
 
-    winterImage.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
+    const rect = winterImage.getBoundingClientRect();
+
+    const imageCenter = rect.top + window.scrollY + rect.height / 2;
+
+    const targetPosition = imageCenter - window.innerHeight / 2;
+
+    window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
     });
 });
